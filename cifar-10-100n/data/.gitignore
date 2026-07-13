@@ -1,0 +1,30 @@
+# Python 缓存
+  __pycache__/
+  *.py[cod]
+
+  # 虚拟环境
+  .venv/
+  venv/
+  env/
+
+  # 环境变量和密钥
+  .env
+  .env.*
+  !.env.example
+  *.pem
+  *.key
+
+  # 编辑器
+  .vscode/
+  .idea/
+
+  # 实验输出
+  wandb/
+  runs/
+  outputs/
+  checkpoints/
+  *.log
+
+  # 系统文件
+  .DS_Store
+
