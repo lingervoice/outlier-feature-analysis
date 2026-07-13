@@ -75,7 +75,7 @@ python OFA-experiment.py \
 # 分块精确 CUDA KNN，默认后端
 --knn_backend cuda --knn_query_batch_size 2048
 
-# 慢速 sklearn 暴力 KNN
+# 慢速 sklearn KNN
 --knn_backend sklearn
 ```
 
@@ -143,19 +143,14 @@ ALLOW_LARGE_INFLUENCE=1 python baseline-experiment-influence-complex.py ...
 
 ## 3. NLP Experiments
 
-`nlp` 目录包含两组实验。
-
 ### RoBERTa + GLUE
 
 GLUE 标签噪声实验覆盖 QNLI、SST-2、QQP 和 MRPC，使用 RoBERTa-large 与 LoRA 微调：
 
 | 脚本 | 功能 |
 | --- | --- |
-| `ROBERTA_SELECTION_1.py` | 原始 RoBERTa 样本选择与重训练流程 |
-| `ROBERTA_SELECTION_1_LATEST.py` | 汇总后的基线比较流程 |
 | `ROBERTA_SELECTION_1_ofa.py` | OFA 表征样本选择实验 |
-| `ROBERTA_SELECTION_1_ofga.py` | OFGA 梯度与表征门控实验 |
-| `ROBERTA_SELECTION_2*.py` | 读取保存的 pickle 结果并绘制汇总图 |
+| `ROBERTA_SELECTION_2_ofa.py` | 读取保存的 pickle 结果并绘制汇总图 |
 
 这些脚本当前使用文件内部配置，而不是统一命令行参数。运行前需要修改脚本中的：
 
@@ -171,24 +166,7 @@ batch_size = 32
 ```bash
 cd nlp
 python ROBERTA_SELECTION_1_ofa.py
-python ROBERTA_SELECTION_1_ofga.py
 ```
-
-结果默认保存在 `saved_figs_roberta/` 和 `saved_ofa_roberta/`。
-
-### LLM Influence Identification
-
-LLM 实验覆盖 `grammars`、`math_with_reason` 和 `math_without_reason` 三类生成任务：
-
-| 脚本 | 功能 |
-| --- | --- |
-| `LLM_INFL_ID_1.py` | 加载/微调 LLM、提取 LoRA 梯度并计算 influence |
-| `LLM_INFL_ID_2.py` | 对保存梯度执行随机投影和 OGA |
-| `LLM_INFL_ID_3.py` | 加载预测结果并绘制热图 |
-
-`LLM_INFL_ID_1.py` 中的 `base_path`、`project_path` 和 `DATASET` 需要根据本机模型与数据位置修改。梯度与图片分别写入 `saved_grads/` 和 `saved_figs_llm/`。
-
-`nlp/src/` 提供数据加载、LoRA 模型、influence engine、实验配置和 launcher。GLUE 数据由 Hugging Face `datasets` 加载，因此首次运行需要网络访问或已准备好的本地缓存。
 
 ## 输出与复现
 
